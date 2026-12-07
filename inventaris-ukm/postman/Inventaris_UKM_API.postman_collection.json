@@ -1,0 +1,426 @@
+{
+  "info": {
+    "name": "Inventaris UKM API - Tugas Modul 4",
+    "description": "Jalankan npm run dev (http://localhost:3000) lalu kirim request secara berurutan 01 s.d. 15.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 GET semua barang -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "raw": "http://localhost:3000/api/barang"
+        }
+      }
+    },
+    {
+      "name": "02 GET cari=proyektor -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "query": [
+            {
+              "key": "cari",
+              "value": "proyektor"
+            }
+          ],
+          "raw": "http://localhost:3000/api/barang?cari=proyektor"
+        }
+      }
+    },
+    {
+      "name": "03 GET kategori=Olahraga -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "query": [
+            {
+              "key": "kategori",
+              "value": "Olahraga"
+            }
+          ],
+          "raw": "http://localhost:3000/api/barang?kategori=Olahraga"
+        }
+      }
+    },
+    {
+      "name": "04 GET detail id 1 -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "1"
+          ],
+          "raw": "http://localhost:3000/api/barang/1"
+        }
+      }
+    },
+    {
+      "name": "05 POST tambah barang valid -> 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "raw": "http://localhost:3000/api/barang"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\":\"Speaker Aktif JBL\",\"kategori\":\"Elektronik\",\"jumlah\":2,\"ukm\":\"UKM Musik\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 POST nama kosong -> 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "raw": "http://localhost:3000/api/barang"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\":\"\",\"kategori\":\"Elektronik\",\"jumlah\":2}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 POST jumlah 0 -> 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "raw": "http://localhost:3000/api/barang"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nama\":\"Kabel HDMI\",\"kategori\":\"Elektronik\",\"jumlah\":0}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 POST JSON rusak -> 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang"
+          ],
+          "raw": "http://localhost:3000/api/barang"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{bad",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 PATCH ubah jumlah id 1 -> 200",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "1"
+          ],
+          "raw": "http://localhost:3000/api/barang/1"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\":8}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 PATCH kondisi Rusak id 1 -> 200",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "1"
+          ],
+          "raw": "http://localhost:3000/api/barang/1"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kondisi\":\"Rusak\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11 PATCH kondisi tidak valid -> 400",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "1"
+          ],
+          "raw": "http://localhost:3000/api/barang/1"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kondisi\":\"Hancur\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12 PATCH id 999 -> 404",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "999"
+          ],
+          "raw": "http://localhost:3000/api/barang/999"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jumlah\":1}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "13 GET id 999 -> 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "999"
+          ],
+          "raw": "http://localhost:3000/api/barang/999"
+        }
+      }
+    },
+    {
+      "name": "14 DELETE id 2 -> 200",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "2"
+          ],
+          "raw": "http://localhost:3000/api/barang/2"
+        }
+      }
+    },
+    {
+      "name": "15 DELETE id 999 -> 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "barang",
+            "999"
+          ],
+          "raw": "http://localhost:3000/api/barang/999"
+        }
+      }
+    }
+  ]
+}
