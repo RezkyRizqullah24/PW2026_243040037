@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model KegiatanUkm {
+  id        Int      @id @default(autoincrement())
+  title     String
+  ukmName   String
+  location  String
+  quota     Int
+  isOpen    Boolean  @default(true)
+  eventDate DateTime
+  createdAt DateTime @default(now())
+}
